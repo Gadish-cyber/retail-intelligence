@@ -1,0 +1,13 @@
+streamlit
+pandas
+numpy
+scikit-learn
+tensorflow
+mlxtend
+matplotlib
+seaborn
+plotly
+openpyxl
+joblib
+scipy
+pytest

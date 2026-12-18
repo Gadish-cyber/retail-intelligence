@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Retail Intelligence — Project Presentation</title>
+  <style>
+    :root { color-scheme: light; font-family: "Segoe UI", Arial, sans-serif; color: #172b4d; background: #edf2f7; }
+    body { margin: 0; }
+    .slide { box-sizing: border-box; width: min(100vw, 1280px); min-height: 100vh; margin: 0 auto; padding: 8vh 9vw; display: flex; flex-direction: column; justify-content: center; background: white; border-bottom: 1px solid #d5deeb; }
+    h1 { font-size: clamp(2.4rem, 5vw, 4.6rem); line-height: 1.08; color: #12355b; margin: 0 0 1.2rem; }
+    h2 { font-size: clamp(2rem, 4vw, 3.2rem); color: #12355b; margin: 0 0 1.5rem; }
+    p, li { font-size: clamp(1.15rem, 2vw, 1.7rem); line-height: 1.5; }
+    ul { padding-left: 1.4em; }
+    .eyebrow { color: #087e8b; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
+    .metric { font-size: clamp(1.5rem, 3vw, 2.2rem); font-weight: 700; color: #087e8b; }
+    .note { color: #52657d; font-size: 1rem; }
+    @media print { body { background: white; } .slide { width: 100%; min-height: 100vh; break-after: page; border: 0; } }
+  </style>
+</head>
+<body>
+  <section class="slide">
+    <p class="eyebrow">Debre Birhan University · Machine Learning Engineering</p>
+    <h1>Smart Retail Intelligence</h1>
+    <p>Integrated machine-learning decision support for sales, customer segments, product associations, and transaction screening.</p>
+    <p class="note">Group number/name not provided · Submission date 17 December 2026*</p>
+    <p class="note">Getahun Mengistie (DBU1601204) · Beamlak Kassahun (DBU1601425) · Bereket Ashenafi (DBU1601438) · Gadisa Shiferaw (DBU1601190) · Gelila Lemma (DBU1601198)</p>
+    <p class="note">UCI Online Retail · results measured on the supplied workbook</p>
+  </section>
+  <section class="slide">
+    <h2>Problem and objective</h2>
+    <ul><li>Unify four retail analyses in one tested, reproducible application.</li><li>Support interpretation with explicit baselines, holdouts, thresholds, and saved results.</li><li>Keep predictions and anomaly flags advisory; do not infer fraud or causation.</li></ul>
+  </section>
+  <section class="slide">
+    <h2>Data and shared pipeline</h2>
+    <ul><li>541,909 source lines; 536,641 after removing 5,268 exact duplicates.</li><li>135,080 missing customer identifiers; no identifier imputation.</li><li>Net signed revenue: 9,726,006.954 dataset units.</li><li>Cancellations and returns retained; revenue = quantity × unit price.</li></ul>
+  </section>
+  <section class="slide">
+    <h2>Sales forecast: chronological holdout</h2>
+    <p class="metric">ANN RMSE 15,133.03 · previous-day baseline RMSE 29,659.68</p>
+    <ul><li>ANN: MAE 10,777.93, R² 0.596; selected using validation RMSE 16,413.35.</li><li>Polynomial RMSE 16,451.10; Linear RMSE 16,885.29.</li><li>Degree-4 validation RMSE rose to 957,813; Linear beat the naïve benchmark in all three rolling folds.</li><li>251 train / 55 validation / 54 test observations; test dates 2011-10-17 to 2011-12-09.</li></ul>
+  </section>
+  <section class="slide">
+    <h2>Customer segmentation</h2>
+    <ul><li>4,338 customers in positive-purchase RFM analysis.</li><li>Best silhouette: K-Means k=2 at 0.431 (DBI 0.889; subsample ARI 1.000).</li><li>Agglomerative k=2 silhouette 0.358; subsample ARI 0.244.</li><li>Subsample stability signals that cluster assignments are method-sensitive.</li></ul>
+  </section>
+  <section class="slide">
+    <h2>Market basket analysis</h2>
+    <ul><li>19,960 positive-purchase invoice baskets; Apriori itemsets capped at length 3.</li><li>Support 0.02 / 0.03 / 0.05 produced 373 / 140 / 33 itemsets.</li><li>At confidence ≥ 0.30: 149 / 16 / 0 rules; max lift at 0.03 was 16.279.</li><li>Association rules show co-occurrence, not causal effects.</li></ul>
+  </section>
+  <section class="slide">
+    <h2>Anomaly screening</h2>
+    <ul><li>Isolation Forest and LOF; contamination settings 0.01, 0.02, and 0.05 on a seeded sample.</li><li>At 0.02 each flagged 1,000 / 50,000 rows; cross-model Jaccard was 0.000.</li><li>Per-model Jaccard vs 0.02 was 0.50 at 0.01 and about 0.40 at 0.05.</li><li>LOF reported duplicate feature-vector sensitivity; flags are not confirmed fraud.</li></ul>
+  </section>
+  <section class="slide">
+    <h2>Application and evidence</h2>
+    <ul><li>Seven Streamlit pages: dashboard, four ML modules, evaluation, and dataset management.</li><li>Focused automated suite: 17 tests passing.</li><li>Environment: Windows 11 Pro, Python 3.12.10, Intel i7-14700; TensorFlow used CPU (no GPU device detected).</li><li>Actual CSV/JSON experiment outputs, holdout predictions, 14-day point forecast, profiles, flagged rows, and model artifacts are saved under results/ and saved_models/.</li></ul>
+  </section>
+  <section class="slide">
+    <h2>Limitations and next work</h2>
+    <ul><li>One retailer and historical period; no independently labeled fraud or customer segments.</li><li>Forecast horizon has no uncertainty interval; do not treat as guaranteed revenue.</li><li>Expand rolling-origin and external validation, add uncertainty estimates, and retain human-reviewed anomaly triage.</li></ul>
+  </section>
+  <section class="slide">
+    <h2>Team and provenance</h2>
+    <ul><li>Group number/name was not supplied; confirm the inferred submission year and document each member's verified contributions.</li><li>UCI dataset and published methods are external and cited in the report.</li><li>Generative AI assistance was used; disclose it under instructor policy and verify claims.</li><li>No Git repository was present for this run; metadata records the dataset hash and software environment.</li></ul>
+  </section>
+  <section class="slide">
+    <h2>References</h2>
+    <ul><li>Chen (2015), UCI Online Retail, DOI 10.24432/C5BW33.</li><li>Agrawal, Imieliński &amp; Swami (1993), Apriori, DOI 10.1145/170035.170072.</li><li>Liu, Ting &amp; Zhou (2008), Isolation Forest, DOI 10.1109/ICDM.2008.17.</li><li>Breunig et al. (2000), LOF, DOI 10.1145/342009.335388.</li><li>Rousseeuw (1987), silhouette, DOI 10.1016/0377-0427(87)90125-7.</li></ul>
+    <p class="note">*Year inferred from the current date; confirm if needed. Verify each member's actual contribution before submission.</p>
+  </section>
+</body>
+</html>
